@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexey Kurochkin — Solution Architect · Senior System Analyst</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-green: #3fb950;
+            --accent-cyan: #58a6ff;
+            --accent-purple: #bc8cff;
+            --accent-yellow: #d29922;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .terminal-window {
+            width: 100%;
+            max-width: 960px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background-color: #010409;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .prompt-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .prompt-symbol {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .prompt-user {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .prompt-path {
+            color: var(--text-muted);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: var(--accent-green);
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--text-main);
+            border-color: var(--border-color);
+            background-color: var(--surface-color);
+        }
+
+        .nav-btn.active {
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .lang-switch {
+            display: flex;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-cyan);
+            color: #0d1117;
+        }
+
+        .terminal-body {
+            padding: 28px 32px;
+        }
+
+        .hero-section {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--accent-purple);
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+        }
+
+        .contacts-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .contacts-bar a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .contacts-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .pdf-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pdf-btn {
+            display: inline-block;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pdf-btn:hover {
+            background-color: rgba(63, 185, 80, 0.15);
+        }
+
+        .cv-section {
+            margin-bottom: 32px;
+        }
+
+        .cv-section.hidden {
+            display: none;
+        }
+
+        .section-title {
+            color: var(--accent-green);
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "$";
+            color: var(--text-muted);
+        }
+
+        p {
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-box {
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 6px;
+        }
+
+        .skill-box h3 {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            color: var(--text-main);
+        }
+
+        .job-card {
+            margin-bottom: 24px;
+            padding-left: 16px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .job-card:hover {
+            border-left-color: var(--accent-cyan);
+        }
+
+        .job-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .job-title {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .job-company {
+            color: var(--accent-yellow);
+        }
+
+        .job-period {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .job-project {
+            color: var(--accent-purple);
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 18px;
+            font-size: 0.88rem;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        li strong {
+            color: #ffffff;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 10px; }
+            .terminal-body { padding: 18px; }
+            h1 { font-size: 1.35rem; }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #111111;
+                padding: 0;
+            }
+            .terminal-window {
+                box-shadow: none;
+                border: none;
+                background: #ffffff;
+                max-width: 100%;
+            }
+            .terminal-header, .pdf-actions {
+                display: none !important;
+            }
+            .terminal-body {
+                padding: 0;
+            }
+            h1, .job-title, li strong {
+                color: #000000;
+            }
+            .subtitle, .job-project, .section-title, .skill-box h3, .job-company {
+                color: #222222;
+            }
+            .skill-box {
+                background: #f9f9f9;
+                border-color: #cccccc;
+            }
+            .tag {
+                background: #ffffff;
+                border-color: #cccccc;
+                color: #111111;
+            }
+            .contacts-bar a {
+                color: #000000;
+            }
+            .cv-section.hidden {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal-window">
+    <div class="terminal-header">
+        <div class="prompt-line">
+            <span class="prompt-symbol">&gt;_</span>
+            <span class="prompt-user">alexey@kurochkin</span>
+            <span class="prompt-path">:~/cv$</span>
+            <span class="cursor"></span>
+        </div>
+
+        <div class="controls">
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-filter="all">All</button>
+                <button class="nav-btn" data-filter="about">About</button>
+                <button class="nav-btn" data-filter="skills">Skills</button>
+                <button class="nav-btn" data-filter="experience">Experience</button>
+                <button class="nav-btn" data-filter="education">Education</button>
+            </nav>
+
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="terminal-body">
+        <header class="hero-section">
+            <h1 data-ru="Алексей Курочкин" data-en="Alexey Kurochkin">Алексей Курочкин</h1>
+            <div class="subtitle">Solution Architect · Senior System Analyst</div>
+            
+            <div class="contacts-bar">
+                <span data-ru="Санкт-Петербург / Удалённо" data-en="Saint Petersburg / Remote">Санкт-Петербург / Удалённо</span>
+                <a href="https://t.me/kurochkincom" target="_blank">Telegram: @kurochkincom</a>
+                <a href="mailto:a.v.kurochkin@rambler.ru">a.v.kurochkin@rambler.ru</a>
+                <a href="tel:+79206317919">+7 (920) 631-79-19</a>
+            </div>
+
+            <div class="pdf-actions">
+                <button type="button" class="pdf-btn" onclick="window.print()" data-ru="Сохранить / Печать PDF" data-en="Save / Print PDF">Сохранить / Печать PDF</button>
+            </div>
+        </header>
+
+        <section class="cv-section" data-section="about">
+            <h2 class="section-title">cat about.md</h2>
+            <div class="lang-content" data-lang="ru">
+                <p><strong>Solution Architect</strong> и <strong>Senior System Analyst</strong> с опытом в IT более 10 лет (в системном анализе и архитектуре — более 7 лет). Проектирую высоконагруженные микросервисные системы (<strong>6k+ RPS</strong>) в доменах <strong>E-commerce (Quick Commerce)</strong> и <strong>FinTech</strong>.</p>
+                <p>Веду полный цикл проработки решений: от сбора бизнес-требований и проектирования целевой архитектуры (C4, ADR) до описания интеграционных контрактов и схем БД. Имею опыт управления группой аналитиков (проведение 1-2-1, планирование, найм и онбординг).</p>
+            </div>
+            <div class="lang-content" data-lang="en" style="display:none;">
+                <p><strong>Solution Architect</strong> and <strong>Senior System Analyst</strong> with 10+ years of overall IT experience (7+ years in system analysis and solution architecture). Specialized in designing high-load microservice systems (<strong>6k+ RPS</strong>) across <strong>E-commerce (Quick Commerce)</strong> and <strong>FinTech</strong> domains.</p>
+                <p>Experienced in driving the full solution lifecycle: from business requirements elicitation and target architecture design (C4, ADR) to API contracts and database modeling. Proven track record in leading a team of analysts, conducting 1-on-1s, quarterly planning, technical interviews, and onboarding.</p>
+            </div>
+        </section>
+
+        <section class="cv-section" data-section="skills">
+            <h2 class="section-title">ls -la ./skills</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3 data-ru="Архитектура и моделирование" data-en="Architecture & Modeling">Архитектура и моделирование</h3>
+                    <div class="tags">
+                        <span class="tag">C4 Model</span>
+                        <span class="tag">ADR</span>
+                        <span class="tag">Event-Driven</span>
+                        <span class="tag">Microservices</span>
+                        <span class="tag">UML (Sequence)</span>
+                        <span class="tag">PlantUML</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3 data-ru="Интеграции и брокеры" data-en="Integrations & Brokers">Интеграции и брокеры</h3>
+                    <div class="tags">
+                        <span class="tag">REST API</span>
+                        <span class="tag">OpenAPI / Swagger</span>
+                        <span class="tag">Apache Kafka</span>
+                        <span class="tag">MQ</span>
+                        <span class="tag">SOAP</span>
+                        <span class="tag">ESB</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3 data-ru="Базы данных и кэш" data-en="Databases & Cache">Базы данных и кэш</h3>
+                    <div class="tags">
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Redis (Cache)</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Data Modeling</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3 data-ru="Инструменты, процессы и языки" data-en="Tools, Workflow & Languages">Инструменты, процессы и языки</h3>
+                    <div class="tags">
+                        <span class="tag">Docs as Code</span>
+                        <span class="tag">Confluence</span>
+                        <span class="tag">Bitbucket</span>
+                        <span class="tag">Jira</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">AI Tools</span>
+                        <span class="tag" data-ru="Английский: B1" data-en="English: B1">Английский: B1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cv-section" data-section="experience">
+            <h2 class="section-title">git log --experience</h2>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">Solution Architect / Senior System Analyst · <span class="job-company">Ecom.tech (Самокат)</span></div>
+                    <div class="job-period" data-ru="Март 2024 – Настоящее время" data-en="March 2024 – Present">Март 2024 – Настоящее время</div>
+                </div>
+                <div class="job-project" data-ru="Проект: Мобильное приложение курьеров для экспресс-доставки заказов" data-en="Project: Mobile application for express delivery couriers">Проект: Мобильное приложение курьеров для экспресс-доставки заказов</div>
+                
+                <ul class="lang-content" data-lang="ru">
+                    <li><strong>Архитектура госинтеграций (КИС-АРТ и РНИС):</strong> Спроектировал с нуля business-critical систему для открытия смен курьеров и стриминга геоданных в реальном времени, защитив компанию от блокировок курьеров и штрафов до <strong>500 000 ₽</strong> (приказ Дептранса № 61-02-196/24).</li>
+                    <li><strong>Интеграция с IoT:</strong> Спроектировал взаимодействие с поставщиками IoT-модулей для контроля скоростного режима, исключив риски штрафов до <strong>200 000 ₽</strong> (приказ № 61-02-338/26).</li>
+                    <li><strong>Внедрение ML:</strong> Запустил раздел «Чек-лист перед стартом смены» с ML-распознаванием фото курьеров — доля валидных фотографий выросла на <strong>60%</strong>.</li>
+                    <li><strong>Системный дизайн и лидирование:</strong> Проектирую архитектуру (C4, ADR), события в Kafka, контракты REST API и схемы в PostgreSQL/Redis. Управляю загрузкой аналитиков, провожу 1-2-1, технические интервью и онбординг.</li>
+                </ul>
+
+                <ul class="lang-content" data-lang="en" style="display:none;">
+                    <li><strong>Regulatory Integrations (KIS-ART & RNIS):</strong> Architected from scratch a business-critical system for courier shift initialization and real-time GPS telemetry streaming to state systems, preventing account suspensions and corporate fines up to <strong>500,000 RUB</strong>.</li>
+                    <li><strong>IoT Telematics Integration:</strong> Designed integrations with IoT module providers for speed limit monitoring, mitigating compliance risks and corporate fines up to <strong>200,000 RUB</strong>.</li>
+                    <li><strong>ML-Powered Shift Onboarding:</strong> Launched the "Pre-Shift Checklist" feature integrated with an ML photo-recognition service, increasing valid courier photo submissions by <strong>60%</strong>.</li>
+                    <li><strong>System Design & Team Lead:</strong> Design target architectures (C4, ADR), Kafka event streams, REST API specs, and PostgreSQL/Redis data structures. Manage task distribution, conduct 1-on-1s, and lead technical interviews and onboarding.</li>
+                </ul>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">Senior System Analyst · <span class="job-company" data-ru="Альфа-Банк" data-en="Alfa-Bank">Альфа-Банк</span></div>
+                    <div class="job-period" data-ru="Январь 2023 – Февраль 2024" data-en="January 2023 – February 2024">Январь 2023 – Февраль 2024</div>
+                </div>
+                <div class="job-project" data-ru="Проект: Мобильное приложение Alfa Mobile" data-en="Project: Alfa Mobile retail banking app">Проект: Мобильное приложение Alfa Mobile</div>
+                
+                <ul class="lang-content" data-lang="ru">
+                    <li>Запустил в промышленную эксплуатацию сервис <strong>«Зарплата каждый день»</strong>.</li>
+                    <li>Переработал логику отображения виджетов задолженности и льготного периода по кредитным картам, что заметно снизило количество жалоб клиентов.</li>
+                    <li>Проектировал интеграции (REST, SOAP, MQ) и вёл документацию по подходу <em>Docs as Code</em> (Confluence + Bitbucket).</li>
+                </ul>
+
+                <ul class="lang-content" data-lang="en" style="display:none;">
+                    <li>Contributed to the end-to-end delivery and production launch of the <strong>"Salary Every Day"</strong> fintech service.</li>
+                    <li>Redesigned the display logic for credit card debt and grace period widgets, significantly reducing customer support inquiries.</li>
+                    <li>Designed REST, SOAP, and MQ integrations and maintained technical documentation using the <em>Docs as Code</em> approach (Confluence & Bitbucket).</li>
+                </ul>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">System Analyst · <span class="job-company" data-ru="Сбер" data-en="Sber">Сбер</span></div>
+                    <div class="job-period" data-ru="Июнь 2019 – Январь 2023" data-en="June 2019 – January 2023">Июнь 2019 – Январь 2023</div>
+                </div>
+                <div class="job-project" data-ru="Проекты: Интеграционная платформа Сбербанка (ESB) и СберБизнес" data-en="Projects: Sberbank ESB Platform & SberBusiness Mobile App">Проекты: Интеграционная платформа Сбербанка (ESB) и СберБизнес</div>
+                
+                <ul class="lang-content" data-lang="ru">
+                    <li>Спроектировал переход процесса «Оформление заявки на кредит в мобильном приложении» с легаси на целевую микросервисную архитектуру.</li>
+                    <li>Запустил продукты <strong>«Кредитный потенциал»</strong> и <strong>«Кредитование по программе господдержки»</strong>, кратно увеличив поток заявок через мобильный канал.</li>
+                </ul>
+
+                <ul class="lang-content" data-lang="en" style="display:none;">
+                    <li>Architected the migration of the mobile loan application flow from a legacy monolith to a target microservice architecture.</li>
+                    <li>Launched <strong>"Credit Potential"</strong> and <strong>"Government-Backed Lending"</strong> products in the mobile channel, multiplying incoming loan applications.</li>
+                </ul>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">QA Engineer · <span class="job-company" data-ru="Сбер" data-en="Sber">Сбер</span></div>
+                    <div class="job-period" data-ru="Ноябрь 2016 – Июнь 2019" data-en="November 2016 – June 2019">Ноябрь 2016 – Июнь 2019</div>
+                </div>
+                <div class="job-project" data-ru="Проект: Кредитный конвейер малого и микробизнеса (платформа Pega)" data-en="Project: SME Lending Pipeline (Pega Platform)">Проект: Кредитный конвейер малого и микробизнеса (платформа Pega)</div>
+                
+                <ul class="lang-content" data-lang="ru">
+                    <li>Обеспечивал качество кредитных процессов, глубоко изучив жизненный цикл разработки и проектирование тестируемых требований.</li>
+                </ul>
+
+                <ul class="lang-content" data-lang="en" style="display:none;">
+                    <li>Ensured end-to-end quality of credit workflows, building a strong foundation in SDLC and requirement testability.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cv-section" data-section="education">
+            <h2 class="section-title">cat education.log</h2>
+            <div class="lang-content" data-lang="ru">
+                <p><strong>Рязанский государственный радиотехнический университет (РГРТУ)</strong></p>
+                <ul>
+                    <li><strong>2017 (Магистратура):</strong> Прикладная информатика в экономике</li>
+                    <li><strong>2015 (Бакалавриат):</strong> Программная инженерия, Факультет вычислительной техники</li>
+                </ul>
+                <p style="margin-top: 12px;"><strong>Повышение квалификации:</strong></p>
+                <ul>
+                    <li><strong>2023:</strong> Проектирование архитектуры и интеграций сервисов (Stepik)</li>
+                    <li><strong>2022:</strong> SQL для работы с данными и аналитики (Яндекс Практикум)</li>
+                </ul>
+            </div>
+
+            <div class="lang-content" data-lang="en" style="display:none;">
+                <p><strong>Ryazan State Radio Engineering University (RSREU)</strong></p>
+                <ul>
+                    <li><strong>2017 (Master's Degree):</strong> Applied Informatics in Economics</li>
+                    <li><strong>2015 (Bachelor's Degree):</strong> Software Engineering, Faculty of Computer Engineering</li>
+                </ul>
+                <p style="margin-top: 12px;"><strong>Certifications & Courses:</strong></p>
+                <ul>
+                    <li><strong>2023:</strong> Service Architecture and Integration Design (Stepik)</li>
+                    <li><strong>2022:</strong> SQL for Data Analysis (Yandex Practicum)</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    const langBtns = document.querySelectorAll('.lang-btn');
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.dataset.lang;
+            langBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.lang-content').forEach(el => {
+                el.style.display = el.dataset.lang === lang ? '' : 'none';
+            });
+
+            document.querySelectorAll('[data-ru]').forEach(el => {
+                el.textContent = el.dataset[lang];
+            });
+        });
+    });
+
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.cv-section');
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            navBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            sections.forEach(sec => {
+                if (filter === 'all' || sec.dataset.section === filter) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
